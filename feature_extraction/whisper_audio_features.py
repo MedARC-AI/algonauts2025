@@ -102,7 +102,7 @@ def extract_features(parts: List[str], movies_base: str, transcripts_base: str, 
             if modality in ['all', 'video']:
                 video, fps_video = load_video(movie_file, verbose=verbose)
             if modality in ['all', 'audio', 'video', 'transcript']:
-                audio, sample_rate = load_audio(movie_file)
+                audio, sample_rate = load_audio(movie_file, sampling_rate=16000, stereo=False)
             if transcript_file.exists() and (modality in ['all', 'transcript']):
                 transcript = load_transcript(transcript_file)
             else:
